@@ -64,6 +64,22 @@ Sebutkan gaya langsung agar produksi dimulai tanpa pertanyaan tentang suara:
 Buat video terasering 60 detik dengan universal-3d-breakdown. Narasi calem.
 ```
 
+## Tampilan bawaan
+
+Video langsung dibuka dengan aksi tanpa judul atau tag tema di atas layar. Skill mengarahkan latar sesuai lokasi, pencahayaan dan bayangan kontak yang konsisten, serta motion blur mengikuti gerakan kamera dan objek jika renderer mendukungnya. Subtitle dan anotasi teknis tetap tajam. Jika ingin judul tampil di video, sebutkan dalam permintaan.
+
+## Pemeriksaan hasil render
+
+Skill meminta agen membandingkan aksi, respons material, gerak kamera dan hasil akhir dengan narasi. Untuk cerita masalah dan solusi, kamera kembali ke sudut pembuka agar perubahan terlihat. Header dan progress bar disembunyikan secara bawaan.
+
+Untuk meninjau video sendiri, jalankan dari akar repositori dengan Python 3, Pillow, dan FFmpeg di PATH (atau paket `imageio-ffmpeg`):
+
+```sh
+python .opencode/skills/universal-3d-breakdown/scripts/review_frames.py video.mp4 narasi.srt cuplikan
+```
+
+Gunakan folder keluaran baru. Setiap baris gambar memuat tiga sampel dari satu rentang subtitle beserta nomor dan waktunya. Periksa bagian tanpa subtitle, gerakan cepat, titik kontak dan sinkronisasi suara langsung di video.
+
 ## Contoh penggunaan
 
 ```text

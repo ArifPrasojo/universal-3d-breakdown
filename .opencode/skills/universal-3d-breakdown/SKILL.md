@@ -51,6 +51,17 @@ Targetkan dokumenter 3D fotorealistis dengan geometri detail, proporsi akurat, t
 
 ## 6. Fisika dan realisme
 
+Untuk tiap interaksi, tentukan apa yang bergerak, apa yang menerima gaya, bagaimana material berubah dan kapan gerak mereda. Animasikan penyebab dan akibat dari penanda waktu yang sama. Pertahankan perubahan setelah kamera berpindah. Terapkan pola yang relevan:
+
+| Interaksi | Bukti visual yang harus terbaca |
+|---|---|
+| Penggalian dan pemindahan | Gigi bucket masuk sebelum tanah terbelah. Bentuk cekungan mengikuti lintasan bucket. Muatan terangkat, sebagian remah jatuh, timbunan baru bertambah saat muatan dituang. Hindari lubang kotak yang muncul sekaligus. |
+| Penghamparan dan pemadatan | Tampilkan asal material, tumbukan, sebaran dan pengendapan. Variasikan ukuran, sudut, bentuk pecahan dan warna kerikil. Pelat bergetar saat menyentuh kerikil; permukaan di belakangnya turun dan lebih rata. Hindari susunan bola seragam. |
+| Pengangkatan dan pemasangan | Perlihatkan titik ikat, tali menegang saat memikul beban, ayunan kecil yang mereda, bayangan mendekat, kontak, lalu tali mengendur setelah beban ditopang. Periksa kesejajaran sambungan dari dekat. |
+| Air dan hujan | Ikuti air dari sumber, jalur masuk, sampai tujuan. Bentuk tepi genangan menurut elevasi permukaan. Tampilkan dasar bila air cukup jernih, pantulan sesuai sudut pandang, riak di titik tetes dan percikan sesuai energi jatuh. Saat debit keluar melebihi pasokan, genangan menyusut. Garis penunjuk tidak menggantikan aliran. |
+
+Tambahkan gerak sekunder hanya bila ada pemicu: selang melentur mengikuti lengan hidrolik, partikel tertinggal setelah benturan, atau daun bergoyang mengikuti angin. Bedakan debu kering dari gumpalan basah. Jangan biarkan efek terus berulang setelah pemicunya berhenti.
+
 Tentukan bagian tetap, titik pemasangan, poros, arah, batas gerak dan jalur kontak. Periksa gravitasi, massa, inersia, momentum, gesekan, tekanan, tumbukan, elastisitas, distribusi beban, aliran fluida, hubungan mekanis dan ketahanan material sesuai konteks.
 
 Cegah geometri saling menembus dan sambungan bergeser. Saat memakai exploded view, izinkan bagian melayang untuk penjelasan dan pertahankan jalur kembali ke dudukannya. Bedakan potongan ilustratif dari kerusakan fisik. Sebut simulasi terverifikasi hanya bila metode, masukan dan hasil validasinya tersedia.
@@ -70,13 +81,31 @@ Susun alur berikut secara adaptif. Gabungkan fase untuk durasi pendek atau gunak
 
 ## 8. Arahan kamera
 
+Untuk cerita masalah dan solusi, simpan posisi, lensa dan penanda visual shot pembuka. Sisihkan waktu untuk menguji hasil, lalu kembali ke sudut yang sama. Contoh: tunjukkan marka tertutup genangan, ikuti limpasan dari aspal melewati bukaan ke hilir, lalu perlihatkan marka yang kembali terlihat. Jangan mengganti cuaca atau lokasi untuk memberi kesan masalah sudah teratasi.
+
+Rencanakan pergantian sudut berdasarkan pertanyaan penonton. Untuk drainase, gunakan tampilan luas untuk jalur, profil samping untuk beda tinggi, sudut rendah untuk kontak bucket, detail kerikil untuk pemadatan, pandangan sejajar sambungan untuk pemasangan dan tracking rendah untuk aliran. Jika dua shot berurutan hanya mengulang sudut tinggi tanpa informasi baru, gabungkan atau pindahkan kamera ke detail penyebabnya. Hindari pergantian sudut saat penonton perlu membandingkan posisi.
+
 Pilih sudut berdasarkan tujuan adegan. Gunakan establishing shot, aerial, crane atau orbit untuk orientasi; isometrik, top-down atau penampang untuk hubungan spasial; dolly in, macro close-up, extreme close-up atau interior fly-through untuk detail; tracking untuk mengikuti aliran; dolly out atau reveal untuk kembali ke bentuk utuh.
 
 Tentukan posisi relatif, sudut, lensa atau proyeksi ortografis, fokus, lintasan dan posisi akhir. Gerakkan kamera dengan halus. Pertahankan penanda orientasi saat berpindah sudut. Tahan kamera bila gerak komponen sudah cukup menjelaskan aksi.
 
+Gunakan motion blur sesuai arah dan kecepatan gerak relatif terhadap kamera. Mulai dengan shutter angle 180° (setara 1/60 detik pada 30 FPS). Saat kamera mengikuti subjek, jaga subjek terbaca dan biarkan latar bergerak samar mengikuti lintasan. Kurangi sudut ke 90° bila kontak alat atau mekanisme sulit terlihat. Objek diam di layar tidak boleh berjejak. Gunakan kedalaman bidang untuk melembutkan latar di luar fokus, bukan blur merata pada seluruh gambar.
+
+Gunakan motion blur bawaan renderer jika tersedia. Di Remotion tanpa dukungan tersebut, gabungkan beberapa sampel waktu subframe dari gerak objek dan kamera selama interval rana. Batasi sampel pada shot yang sama. Kompositkan subtitle dan anotasi setelahnya agar tetap tajam. Jika alat tidak mendukungnya, nyatakan batasannya alih-alih mengganti gerak dengan filter blur statis.
+
 Untuk pekerjaan berskala kecil di lingkungan luas, tunjukkan lokasinya, dekati pelaku, lalu bingkai titik kontak dan hasilnya. Misalnya, dari lereng ke petani yang berjongkok, lalu ke jari yang menekan akar ke lumpur. Pertahankan satu patokan seperti sudut pematang saat kembali ke tampilan luas. Jangan memotong tepat saat kontak atau membiarkan tangan, teks maupun tepi bingkai menutupi hasilnya. Sesuaikan lama shot dengan aksi, bukan interval tetap.
 
 ## 9. Material dan lingkungan
+
+**Lingkungan hidup.** Pilih penanda lokasi dan aktivitas pendukung yang masuk akal. Di tepi jalan, gunakan marka aus, trotoar atau pagar, serta bayangan pohon yang bergerak. Pertahankan jejak roda, kelembapan dan bekas pekerjaan antaradegan. Jangan meramaikan latar tepat di belakang titik aksi.
+
+**Aktivitas manusia dan skala.** Untuk pekerjaan manual atau alat yang dioperasikan manusia, tampilkan pelaku yang relevan saat perannya perlu dipahami, meskipun narasi pasif. Contoh: petugas memasang patok, operator mengendalikan alat, pekerja memeriksa sambungan setelah beban stabil. Gunakan posisi kerja dan perlengkapan yang sesuai, jauhkan orang dari lintasan alat dan beban tergantung. Jangan menambah orang pada proses otomatis tanpa alasan.
+
+**Detail sesuai jarak.** Prioritaskan siluet dan skala dari jauh. Saat kamera mendekat, tampilkan sambungan dan bagian yang benar-benar bergerak, misalnya piston hidrolik, poros bucket dan kaca kabin. Tambahkan pori serta bekas cetakan pada beton, keausan di tepi alat dan variasi kekasaran aspal basah. Jaga tekstur menempel pada permukaan sepanjang gerak.
+
+Tempatkan subjek di lokasi nyata yang cocok dengan cerita sejak bingkai pertama. Bangun kedalaman lewat permukaan penopang, subjek utama dan latar jauh. Saat kamera berpindah posisi, objek dekat bergeser lebih cepat daripada latar jauh. Selaraskan skala, perspektif, bayangan kontak, pantulan dan arah cahaya antarlapisan. Hindari latar gradien kosong atau foto datar yang ikut bergerak bersama kamera kecuali pengguna meminta tampilan studio atau skema teknis.
+
+Contoh tabung LPG rumah tangga: tampilkan tabung berdiri di lantai keramik area dapur berventilasi. Cahaya dari jendela membentuk bayangan di kaki tabung dan pantulan lembut pada cat. Saat kamera mendekati regulator, pertahankan posisi tabung dan biarkan kusen serta dinding di belakang perlahan keluar dari fokus. Untuk penampang, redupkan lingkungan seperlunya agar bagian dalam terbaca.
 
 Tentukan material setiap objek beserta ciri permukaan yang tampak pada skala shot. Contoh: pori beton, kekasaran dan pantulan baja, serat kayu, pembiasan kaca, variasi butiran tanah, goresan mikro logam, refleksi dan refraksi air, atau kilap plastik. Sesuaikan kondisi permukaan dengan usia, pemakaian dan tahap proses. Pilih lingkungan yang memberi konteks tanpa menutupi subjek.
 
@@ -115,6 +144,8 @@ Terapkan gaya pada naskah dan pengarahan narator. Jika memakai sintesis suara, a
 
 ### Peta aksi narasi (wajib sebelum animasi)
 
+Pertahankan karakter suara dari pembuka hingga penutup. Untuk Ngegas, gunakan pertanyaan singkat saat muncul masalah, tekankan penyebab saat alat bekerja, lalu jawab pembuka lewat bukti visual. Jangan mengandalkan umpatan pembuka sebagai satu-satunya penanda gaya. Cocokkan istilah dengan material yang terlihat. Jika yang dipadatkan adalah kerikil, katakan “Kerikilnya sudah padat. Sekarang saluran beton bisa dipasang.” Jangan menyebut kerikil berubah menjadi beton.
+
 Pecah setiap kalimat menjadi tindakan yang bisa diamati. Untuk setiap kata kerja utama, catat `waktu frasa | pelaku atau penyebab | aksi dan alat | sasaran | perubahan yang terlihat | efek dan bunyi`. Gunakan peta ini untuk storyboard, prompt dan implementasi. Jika pengguna hanya meminta hasil akhir, gunakan peta secara internal.
 
 1. Jika narasi menyebut seseorang bekerja, tampilkan orang itu sedang melakukan pekerjaan tersebut. Kenalkan pelakunya sebelum close-up tangan. Sosok diam, gerak kamera, label atau objek yang berubah sendiri tidak memenuhi kebutuhan ini. Untuk fenomena alam atau mesin, tampilkan penyebab sebenarnya tanpa menambah tokoh yang tidak relevan.
@@ -138,7 +169,9 @@ Tentukan ambience lingkungan, gerak mekanis, benturan material, aktivitas konstr
 
 ## 13. Grafis bergerak
 
-Gunakan label komponen, panah arah, ukuran terverifikasi, visualisasi energi, sorotan, lapisan transparan, anotasi teknis, indikator kemajuan atau garis waktu bila memperjelas informasi. Tentukan posisi, objek acuan dan waktu tampil. Jaga keterbacaan, kontras dan ruang untuk subtitle. Tambahkan teks saat compositing jika generator tidak konsisten.
+Secara bawaan, biarkan bagian atas layar bebas dari judul, tema, tag kategori, nomor adegan, nama bab, logo dan lencana seperti “ILUSTRASI 3D”. Judul produksi dan judul adegan hanya untuk dokumen kerja. Buka langsung dengan visual, tanpa kartu judul atau ruang kosong untuk header. Saat memakai ulang templat, nonaktifkan juga lapisan judul bersama yang muncul di semua adegan. Tampilkan judul di video hanya jika diminta secara eksplisit. Pertahankan subtitle dan anotasi teknis yang relevan di luar area atas, tanpa menutupi aksi.
+
+Hilangkan progress bar pemutar, bingkai dekoratif dan gradasi gelap permanen di tepi atas dan bawah kecuali diminta. Jika subtitle sulit dibaca, gunakan garis tepi atau bayangan lokal pada huruf. Gunakan label, panah, ukuran terverifikasi atau sorotan hanya saat memperjelas informasi. Tentukan objek acuan dan waktu tampil. Tambahkan teks saat compositing jika generator tidak konsisten.
 
 Saat narator menunjuk “di sini”, “bagian ini” atau arah tertentu, sorot sasaran tepat pada frasa itu. Tambatkan penanda ke objek saat kamera bergerak. Misalnya, gambar garis kontur bertahap melewati patok yang sudah ditancapkan atau ikuti jalur air dengan jejak singkat. Hilangkan penanda setelah perhatian beralih. Jika memakai subtitle, pecah per frasa dan sorot kata yang sedang diucapkan hanya bila waktunya diketahui.
 
@@ -160,7 +193,7 @@ MATERIAL: [material dan karakteristik permukaan yang terlihat]
 PHYSICS: [gaya, kontak, batas gerak dan pengecualian ilustratif]
 NARRATION: [naskah siap dibacakan]
 SOUND EFFECTS: [bunyi, waktu dan intensitas relatif]
-ON-SCREEN TEXT: [teks persis, posisi dan waktu tampil]
+ON-SCREEN TEXT: [Tidak ada, atau subtitle dan anotasi yang diperlukan beserta posisi dan waktu tampil; tanpa header]
 AI IMAGE PROMPT: [English, one precise keyframe with subject, pose, framing, materials, light and style]
 AI VIDEO PROMPT: [English, complete shot instruction following section 15]
 NEGATIVE PROMPT: [English, relevant exclusions from section 16 and shot-specific errors]
@@ -170,6 +203,8 @@ CONTINUITY NOTES: [identitas, orientasi, detail tetap dan perubahan yang disenga
 ```
 
 ## 15. Standar prompt video
+
+Jelaskan lokasi, posisi subjek terhadap latar dan sumber cahaya nyata di prompt gambar dan video. Sertakan “Clean upper frame, no overlaid titles, headings or badges” kecuali diminta sebaliknya. Untuk video, tentukan bagian yang tetap fokus dan bagian yang mengalami motion blur berdasarkan gerak aktual.
 
 Masukkan pelaku, alat, kontak dan akibat dari peta aksi ke prompt video, termasuk apa yang harus tetap terlihat setelah aksi selesai. Untuk gambar kunci aksi, pilih momen yang memperlihatkan hubungan pelaku dengan sasaran. Larang kesalahan spesifik seperti alat melayang, bagian tubuh menembus alat atau bibit muncul sebelum ditanam.
 
@@ -208,6 +243,8 @@ Untuk 60 detik, mulai dari 10 adegan masing-masing 6 detik lalu sesuaikan ritme.
 
 ## 18. Hasil produksi
 
+Untuk Remotion, periksa komposisi aktif, komponen bersama serta dependensi proyek. Bila perspektif, penampang, kontak atau pantulan membutuhkan geometri 3D, prioritaskan renderer 3D yang tersedia seperti Three.js atau React Three Fiber. Gunakan kamera perspektif untuk lokasi, material PBR, sumber cahaya dan bayangan kontak. Pertahankan proyeksi ortografis untuk perbandingan teknis bila membantu. Turunkan semua gerak dari frame komposisi dan gunakan seed tetap untuk variasi material dan partikel agar tidak berkedip. Uji satu shot kontak dan satu shot lingkungan sebelum render penuh. Periksa juga lapisan overlay bersama pada hasil komposit.
+
 Untuk topik saja atau permintaan membuat animasi, gunakan tahap berikut sebagai panduan produksi dan lanjutkan sampai hasil akhir yang bisa dibuat. Jika pengguna meminta paket produksi lengkap, sajikan semua bagian dalam urutan berikut. Jika pengguna hanya meminta naskah, storyboard, prompt, saran atau keluaran tertentu, langsung berikan bagian tersebut.
 
 1. **Ringkasan:** judul, konsep utama, pertanyaan penonton, analisis topik, metode terpilih, pengaturan produksi, asumsi dan sumber.
@@ -222,7 +259,14 @@ Untuk produksi animasi, periksa alat, aset dan struktur proyek yang tersedia. Gu
 
 ## 19. Kendali mutu
 
-Perbaiki masalah sebelum penyerahan. Bedakan pemeriksaan rencana dari pemeriksaan hasil render. Tandai setiap butir **lulus**, **belum diverifikasi** atau **tidak berlaku**, disertai alasan singkat.
+Bedakan pemeriksaan rencana dari pemeriksaan hasil render. Tandai setiap butir **lulus**, **perlu perbaikan**, **belum diverifikasi** atau **tidak berlaku**, disertai alasan singkat.
+
+### Pemeriksaan wajib file ekspor
+
+1. Buka file ekspor akhir dan periksa durasi, resolusi, FPS dan keberadaan audio yang diminta. Gunakan timeline shot, bukan asumsi durasi seragam. Ekstrak minimal tiga frame per shot (awal, aksi utama, hasil), serta frame di kedua sisi transisi yang rawan. Jika ada SRT, gunakan `python scripts/review_frames.py video.mp4 narasi.srt cuplikan` dari direktori skill dengan jalur berkas yang sesuai. Skrip menghasilkan lembar pratinjau per rentang subtitle, bukan penilaian otomatis. Tambahkan sampel untuk shot tanpa subtitle, beberapa aksi dalam satu rentang dan waktu kontak yang tidak tertangkap. Tanpa skrip, gunakan alat inspeksi video yang tersedia.
+2. Lihat gambar hasil ekstraksi dan putar potongan gerak sesuai daftar periksa. Periksa juga ukuran layar ponsel. Catat `timecode | frasa | bukti yang terlihat | masalah | koreksi`. Contoh: bidang biru muncul di dasar galian saat pemadatan. Telusuri lapisan yang muncul terlalu dini, lalu perbaiki waktu tampil atau materialnya.
+3. Saat memproduksi atau merevisi, perbaiki sumber adegan bermasalah. Render ulang rentang terdampak beserta batas transisinya bila didukung, atau render ulang komposisi. Periksa kembali file ekspor baru pada waktu yang sama dan pastikan audio tetap sinkron. Simpan hasil sebelumnya sampai pengganti terverifikasi. Untuk permintaan evaluasi saja, cukup berikan temuan dan saran.
+4. Jika alat atau sumber proyek tidak tersedia, sebutkan tahap yang belum bisa diperiksa atau diperbaiki. Jangan menyimpulkan kualitas gerak atau sinkronisasi audio hanya dari gambar diam, metadata atau SRT.
 
 - [ ] Urutan proses dan prasyarat fisik benar.
 - [ ] Struktur, identitas, jumlah, titik pasang dan skala komponen konsisten.
@@ -230,6 +274,8 @@ Perbaiki masalah sebelum penyerahan. Bedakan pemeriksaan rencana dari pemeriksaa
 - [ ] Gerak, kontak, beban dan aliran masuk akal; pengecualian ilustratif ditandai.
 - [ ] Material, tekstur, pantulan dan pencahayaan sesuai konteks.
 - [ ] Kamera membantu penonton mengikuti objek dan memahami mekanismenya.
+- [ ] Periksa pembuka, pergantian adegan dan penutup. Pastikan tidak ada judul atau tag otomatis di atas layar, termasuk dari templat lama.
+- [ ] Bandingkan frame diam dan gerakan tercepat. Periksa bayangan kontak, perspektif latar, arah blur dan ketajaman titik aksi. Pastikan tidak ada jejak ganda, campuran dua shot atau subtitle kabur.
 - [ ] Narasi, efek suara, label dan subtitle selaras dengan aksi.
 - [ ] Bandingkan setiap frasa tindakan dengan cuplikan sebelum, saat dan sesudah kontak. Putar tanpa suara dan tanpa mengandalkan teks: apakah pelaku, tindakan dan hasil dapat dikenali? Putar lagi dengan suara untuk memeriksa waktu frasa dan efek. Jika gagal, catat timecode, perbaiki animasi atau framing dan periksa ulang. Jika hanya ada storyboard, SRT atau gambar diam, tandai sinkronisasi audio dan gerak yang belum diperiksa.
 - [ ] Durasi tiap adegan cocok dengan timecode. Timeline dimulai dari nol, tanpa celah atau tumpang tindih tak disengaja, dan berakhir tepat pada target.
