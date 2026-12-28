@@ -22,7 +22,26 @@ Untuk memeriksa instalasi di OpenCode, jalankan perintah berikut dari proyek tuj
 opencode debug skill
 ```
 
-## Memperbarui skill
+## Mode Notify untuk terminal OpenCode (opsional)
+
+Plugin memeriksa pembaruan saat OpenCode dibuka. Jika ada versi baru, pilih **Perbarui sekarang**, **Ingatkan saat membuka OpenCode lagi**, atau **Lewati versi ini**. Pilihan terakhir tersedia jika Skills CLI memberi identitas versi. Menutup dialog tidak memasang pembaruan.
+
+`npx skills add` hanya memasang skill. Untuk mengaktifkan notifikasi, lakukan sekali:
+
+1. Simpan [notify.mjs](notify.mjs) di `~/.config/opencode/bedah-notify/` untuk semua proyek, atau `.opencode/bedah-notify/` untuk satu proyek. Di Windows, `~` adalah folder pengguna. Buat folder jika belum ada.
+2. Dari dalam folder `bedah-notify`, jalankan `npm install --prefix . --no-save --ignore-scripts skills@1.12.2`. Plugin menggunakan Node.js dan Skills CLI lokal ini tanpa mengunduh ulang CLI saat startup.
+3. Tambahkan `./bedah-notify/notify.mjs` ke daftar `plugin` di `tui.json` satu tingkat di atas folder tersebut. Jika berkas belum ada, gunakan:
+
+```json
+{
+  "$schema": "https://opencode.ai/tui.json",
+  "plugin": ["./bedah-notify/notify.mjs"]
+}
+```
+
+4. Tutup dan buka kembali OpenCode. Plugin memeriksa instalasi Skills CLI di folder aktif atau akar proyek terlebih dahulu, lalu instalasi global jika tidak ada instalasi proyek. Salinan manual tidak dipantau. Untuk menonaktifkan notifikasi, hapus entri plugin dari `tui.json` dan buka ulang OpenCode.
+
+## Memperbarui skill secara manual
 
 Perubahan di GitHub tidak otomatis terpasang. Jika menggunakan Skills CLI, pilih baris sesuai cakupan instalasi awal. Jalankan perintah **Project** dari folder proyek yang bersangkutan.
 
