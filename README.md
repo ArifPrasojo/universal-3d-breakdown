@@ -2,30 +2,25 @@
 
 Skill OpenCode untuk mengubah satu topik menjadi storyboard animasi 3D, narasi bahasa Indonesia, serta prompt gambar dan video bahasa Inggris. Setiap adegan memuat arahan kamera, pencahayaan, gerak komponen, suara, dan transisi.
 
-## Instalasi
+## Instalasi interaktif
 
-Dengan Git dan [OpenCode](https://opencode.ai/) terpasang, jalankan perintah berikut dari folder proyek yang akan memakai skill:
-
-```sh
-git clone https://github.com/ArifPrasojo/universal-3d-breakdown.git
-```
-
-Salin folder [universal-3d-breakdown](.opencode/skills/universal-3d-breakdown) dari dalam `.opencode/skills/` di hasil clone ke salah satu lokasi berikut. Aktifkan tampilan berkas tersembunyi jika `.opencode` tidak terlihat.
-
-| Cakupan | Lokasi akhir berkas |
-| --- | --- |
-| Satu proyek | `.opencode/skills/universal-3d-breakdown/SKILL.md` di folder proyek |
-| Semua proyek Windows | `%USERPROFILE%\.config\opencode\skills\universal-3d-breakdown\SKILL.md` |
-| Semua proyek macOS atau Linux | `~/.config/opencode/skills/universal-3d-breakdown/SKILL.md` |
-
-Untuk langsung mencoba tanpa menyalin folder, buka OpenCode dari dalam hasil clone:
+Siapkan [Node.js](https://nodejs.org/) dengan `npx` dan Git. Buka terminal biasa di folder proyek tujuan, lalu jalankan:
 
 ```sh
-cd universal-3d-breakdown
-opencode
+npx skills add ArifPrasojo/universal-3d-breakdown
 ```
 
-Jika OpenCode sudah berjalan saat instalasi, tutup dan buka kembali. Jalankan `opencode debug skill` dari terminal di folder proyek untuk memeriksa apakah `universal-3d-breakdown` terdaftar.
+1. Pilih OpenCode atau agen lain yang didukung [Skills CLI](https://skills.sh/) jika diminta.
+2. Pada menu **Installation scope**, pilih **Project** untuk memasang skill hanya di proyek saat ini, atau **Global** untuk semua proyek milik pengguna ini.
+3. Ikuti petunjuk instalasi dan konfirmasikan pilihan. Jika OpenCode sedang berjalan, tutup dan buka kembali.
+
+Jika menu tidak muncul, jalankan perintah sendiri di PowerShell atau terminal sistem, bukan melalui agen AI. Hindari `-y` agar pertanyaan instalasi tidak dilewati.
+
+Untuk memeriksa instalasi di OpenCode, jalankan perintah berikut dari proyek tujuan dan cari `universal-3d-breakdown`:
+
+```sh
+opencode debug skill
+```
 
 ## Contoh penggunaan
 
