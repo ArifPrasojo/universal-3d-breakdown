@@ -7,12 +7,12 @@ Skill OpenCode untuk mengubah satu topik menjadi storyboard animasi 3D, narasi b
 Siapkan [Node.js](https://nodejs.org/) dengan `npx` dan Git. Buka terminal biasa di folder proyek tujuan, lalu jalankan:
 
 ```sh
-npx skills add ArifPrasojo/universal-3d-breakdown
+npx skills add ArifPrasojo/universal-3d-breakdown -a opencode
 ```
 
-1. Pilih OpenCode atau agen lain yang didukung [Skills CLI](https://skills.sh/) jika diminta.
-2. Pada menu **Installation scope**, pilih **Project** untuk memasang skill hanya di proyek saat ini, atau **Global** untuk semua proyek milik pengguna ini.
-3. Ikuti petunjuk instalasi dan konfirmasikan pilihan. Jika OpenCode sedang berjalan, tutup dan buka kembali.
+Opsi `-a opencode` langsung memilih OpenCode. Pada menu **Installation scope**, pilih **Project** untuk proyek saat ini atau **Global** untuk semua proyek milik pengguna ini. Konfirmasikan instalasi, lalu tutup dan buka kembali OpenCode.
+
+Untuk agen lain, hilangkan `-a opencode`. [Skills CLI](https://skills.sh/) mengelompokkan OpenCode dalam **Universal (.agents/skills)** sehingga namanya bisa tidak muncul sebagai pilihan terpisah.
 
 Jika menu tidak muncul, jalankan perintah sendiri di PowerShell atau terminal sistem, bukan melalui agen AI. Hindari `-y` agar pertanyaan instalasi tidak dilewati.
 
