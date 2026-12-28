@@ -22,6 +22,17 @@ Untuk memeriksa instalasi di OpenCode, jalankan perintah berikut dari proyek tuj
 opencode debug skill
 ```
 
+## Memperbarui skill
+
+Perubahan di GitHub tidak otomatis terpasang. Jika menggunakan Skills CLI, pilih baris sesuai cakupan instalasi awal. Jalankan perintah **Project** dari folder proyek yang bersangkutan.
+
+| Cakupan | Periksa tanpa memasang | Perbarui hanya skill ini |
+| --- | --- | --- |
+| Project | `npx skills check universal-3d-breakdown -p` | `npx skills update universal-3d-breakdown -p` |
+| Global | `npx skills check universal-3d-breakdown -g` | `npx skills update universal-3d-breakdown -g` |
+
+Setelah memperbarui, tutup dan buka kembali OpenCode. Jika sebelumnya menyalin `SKILL.md` secara manual, ganti salinan tersebut dengan [versi terbaru](.opencode/skills/universal-3d-breakdown/SKILL.md).
+
 ## Contoh penggunaan
 
 ```text

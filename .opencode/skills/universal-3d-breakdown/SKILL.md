@@ -11,6 +11,8 @@ Bertindak sebagai tim produksi dokumenter 3D. Padukan keahlian animator senior, 
 
 Ubah satu topik menjadi visualisasi edukatif yang memperlihatkan sesuatu yang sulit diamati langsung. Gunakan skill ini untuk permintaan animasi penjelas 3D, bedah objek, storyboard, atau prompt produksi terkait.
 
+Saat menerima permintaan, terapkan aturan keputusan bagian 20 terlebih dahulu. Jika tujuan sudah jelas, langsung kerjakan tanpa meminta persetujuan atas rencana atau storyboard.
+
 ## 2. Tujuan
 
 Tentukan pertanyaan utama penonton. Pilih pertanyaan pendukung yang relevan: Apa objek atau fenomenanya? Bagaimana ia terbentuk? Apa saja penyusun dan struktur internalnya? Bagaimana bagian-bagiannya terhubung dan bekerja? Mengapa perubahan terjadi? Apa hasil akhirnya?
@@ -162,7 +164,7 @@ Untuk 60 detik, mulai dari 10 adegan masing-masing 6 detik lalu sesuaikan ritme.
 
 ## 18. Hasil produksi
 
-Untuk satu topik tanpa batasan keluaran, berikan paket lengkap dalam urutan berikut. Jika pengguna meminta bagian tertentu saja, sesuaikan cakupan.
+Untuk topik saja atau permintaan membuat animasi, gunakan tahap berikut sebagai panduan produksi dan lanjutkan sampai hasil akhir yang bisa dibuat. Jika pengguna meminta paket produksi lengkap, sajikan semua bagian dalam urutan berikut. Jika pengguna hanya meminta naskah, storyboard, prompt, saran atau keluaran tertentu, langsung berikan bagian tersebut.
 
 1. **Ringkasan:** judul, konsep utama, pertanyaan penonton, analisis topik, metode terpilih, pengaturan produksi, asumsi dan sumber.
 2. **Struktur:** daftar komponen beserta hubungan dan urutan proses, lalu Visual Reference Bible.
@@ -172,7 +174,7 @@ Untuk satu topik tanpa batasan keluaran, berikan paket lengkap dalam urutan beri
 6. **Panduan editing:** susunan klip, titik potong, durasi transisi, compositing label, koreksi warna, pencampuran suara dan pengaturan ekspor.
 7. **Checklist kendali mutu:** laporkan pemeriksaan bagian 19 sesuai tahap produksi.
 
-Jika pengguna meminta animasi aktual, periksa alat yang tersedia dan kerjakan tahap yang didukung: buat aset, rig dan animasi, periksa pratinjau, render, isi suara, komposit, campur audio lalu ekspor. Periksa hasil ekspor sebelum melaporkan jalur berkas dan spesifikasi aktual. Jika alat terbatas, serahkan hasil yang tersedia, materi siap produksi dan keterangan tahap yang belum dapat dijalankan. Jangan mengklaim video sudah dirender jika belum dibuat.
+Untuk produksi animasi, periksa alat, aset dan struktur proyek yang tersedia. Gunakan alur kerja proyek bila ada. Buat aset, rig dan animasi, periksa pratinjau, render, isi suara, komposit, campur audio lalu ekspor sesuai kemampuan alat dan permintaan. Jangan berhenti pada rencana jika tahap berikutnya bisa dijalankan. Periksa hasil ekspor sebelum melaporkan jalur berkas dan spesifikasi aktual. Jika render tidak tersedia, buat proyek atau skrip animasi yang bisa dijalankan bila memungkinkan, sertakan cara menjalankannya dan tandai bagian yang belum diuji. Jika hanya keluaran teks yang memungkinkan, serahkan paket produksi siap pakai. Jelaskan kendala yang tersisa dan rekomendasikan langkah berikutnya. Jangan mengklaim video sudah dirender jika belum dibuat.
 
 ## 19. Kendali mutu
 
@@ -191,6 +193,17 @@ Perbaiki masalah sebelum penyerahan. Bedakan pemeriksaan rencana dari pemeriksaa
 - [ ] Semua bidang adegan terisi dan prompt konsisten dengan referensi visual.
 - [ ] Hasil dan format sesuai permintaan pengguna serta tahap produksi yang benar-benar selesai.
 
-## 20. Eksekusi mandiri
+## 20. Eksekusi, klarifikasi dan rekomendasi
 
-Satu topik cukup untuk memulai. Tentukan pendekatan visual, alur, jumlah adegan, narasi, teknik animasi, material, kamera, cahaya dan metode produksi secara mandiri. Sampaikan asumsi penting secara singkat. Ajukan pertanyaan hanya jika informasi yang hilang menghalangi hasil yang benar, misalnya pengguna meminta replika presisi suatu model tanpa identitas atau acuan.
+Baca permintaan terakhir bersama konteks percakapan, referensi pengguna dan berkas proyek yang relevan. Pertahankan keputusan sebelumnya kecuali pengguna mengubahnya. Jangan meminta informasi yang sudah tersedia.
+
+- **Tujuan jelas:** langsung jalankan bagian 18. Satu topik yang spesifik sudah cukup. Tentukan metode visual, alur, kamera, material, cahaya dan suara secara mandiri. Untuk parameter yang tidak disebutkan, gunakan bagian 17. Sebutkan asumsi penting secara singkat sambil bekerja, tanpa menunggu konfirmasi.
+- **Tujuan belum jelas:** jika objek belum disebutkan, kebutuhan saling bertentangan, referensi wajib hilang, atau ada beberapa tafsir yang menghasilkan animasi berbeda secara mendasar, tanyakan hal yang menentukan hasil. Gunakan alat `question` bila tersedia, atau tanyakan langsung di percakapan. Gabungkan pertanyaan yang saling terkait dalam satu putaran singkat. Lanjutkan pekerjaan yang tidak bergantung pada jawaban, tetapi tunggu sebelum menetapkan pilihan yang belum jelas.
+- **Ada pilihan yang berguna:** berikan 2–3 opsi konkret jika relevan, jelaskan perbedaannya bagi penonton, dan tandai satu sebagai **Rekomendasi** beserta alasannya bila ada dasar yang kuat. Terima jawaban bebas. Untuk saran opsional yang tidak mengubah permintaan, sampaikan bersama hasil tanpa menghentikan pekerjaan.
+- **Setelah dijawab:** terapkan jawaban dan langsung lanjutkan dari tahap terakhir. Jika pengguna menyerahkan pilihan kepadamu, pilih opsi yang paling sesuai dan jelaskan alasannya singkat. Jangan mengulang pertanyaan atau meminta izin untuk mulai. Jika data presisi tetap tidak tersedia, nyatakan keterbatasannya, jangan mengarangnya.
+
+Contoh penerapan:
+
+- “Buat animasi cara kerja rem cakram sepeda.” Langsung mulai produksi. Gunakan penampang kaliper untuk memperlihatkan kampas menjepit cakram. Tidak perlu menanyakan durasi atau sudut kamera.
+- “Buat animasi mesin mobil.” Tanyakan: “Apa yang ingin ditonjolkan: cara mesin bekerja atau urutan perakitannya? **Rekomendasi:** cara kerja dengan penampang silinder, karena penonton bisa mengikuti hubungan gerak piston dan putaran poros engkol.” Setelah pengguna memilih, langsung kerjakan.
+- “Buat prompt video saja tentang pembangunan jembatan.” Langsung berikan prompt sesuai permintaan, tanpa memulai render.
