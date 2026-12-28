@@ -52,17 +52,29 @@ Perubahan di GitHub tidak otomatis terpasang. Jika menggunakan Skills CLI, pilih
 
 Setelah memperbarui, tutup dan buka kembali OpenCode. Jika sebelumnya menyalin `SKILL.md` secara manual, ganti salinan tersebut dengan [versi terbaru](.opencode/skills/universal-3d-breakdown/SKILL.md).
 
+## Pilih gaya narasi
+
+Untuk video bernarasi, skill menanyakan gaya sekali di awal. Pilih **Calem** (lembut dan santai), **Ngegas** (cepat dan energik dengan selipan umpatan seperti “goblox” atau “anjir”), atau **Normal** (dokumenter dengan tempo sedang). Jika Anda menyerahkan pilihan ke agen, gaya yang dipakai adalah Normal.
+
+Untuk tempo cepat tanpa kata kasar, tulis `narasi ngegas tanpa umpatan`. Video untuk anak-anak otomatis memakai versi tanpa umpatan.
+
+Sebutkan gaya langsung agar produksi dimulai tanpa pertanyaan tentang suara:
+
+```text
+Buat video terasering 60 detik dengan universal-3d-breakdown. Narasi calem.
+```
+
 ## Contoh penggunaan
 
 ```text
 Gunakan skill universal-3d-breakdown untuk menjelaskan cara kerja rem cakram sepeda.
 ```
 
-Secara bawaan, skill menyusun rencana 60 detik dengan target 4K UHD, 16:9, 30 FPS, dan durasi 4–8 detik per adegan. Untuk mengubah format atau membatasi hasil, sebutkan langsung dalam permintaan:
+Format bawaan untuk TikTok, Instagram Reels dan YouTube Shorts adalah **potret 9:16 (1080 × 1920 piksel), 30 FPS**, dengan durasi 60 detik dan 4–8 detik per adegan. Untuk mengubah format atau membatasi hasil, sebutkan langsung dalam permintaan:
 
 ```text
 Gunakan universal-3d-breakdown untuk memperlihatkan pembangunan jembatan
-selama 30 detik dalam format vertikal 9:16. Sertakan subtitle SRT.
+selama 30 detik dalam format horizontal 16:9 (1920 × 1080). Sertakan subtitle SRT.
 ```
 
 Skill ini berisi instruksi produksi. Untuk menghasilkan berkas video atau rekaman suara, agen memerlukan akses ke alat render atau audio yang sesuai.
