@@ -10,7 +10,8 @@ Setelah instalasi, buka OpenCode di folder proyek Remotion. Pilih cara kerja lew
 | --- | --- |
 | `Buatkan rumah.` | Pilih jenis rumah, gaya visual, narasi dan durasi dalam satu putaran. |
 | `Buatkan rumah dua lantai dengan kolam, gaya puzzle, narasi calem, 60 detik.` | Langsung produksi sesuai rincian. |
-| `Buatkan rumah, bebas langsung eksekusi.` | Rumah modern dua lantai, gaya Rumah Puzzle, narasi Normal, 90 detik. |
+| `Buatkan rumah, bebas langsung eksekusi.` | Hanya menanyakan durasi. |
+| `Buatkan rumah, durasi bebas, langsung eksekusi.` | Rumah modern dua lantai, gaya Rumah Puzzle, narasi Normal, durasi otomatis. |
 
 Agar OpenCode mengenali prompt pendek, tambahkan aturan berikut ke `AGENTS.md` di akar proyek video. Instalasi skill tidak otomatis mengubah aturan proyek. Tutup dan buka kembali OpenCode setelah menyimpan.
 
@@ -143,7 +144,7 @@ Gunakan folder keluaran baru dan buka `cuplikan/index.html`. Setiap baris memuat
 Gunakan skill universal-3d-breakdown untuk menjelaskan cara kerja rem cakram sepeda.
 ```
 
-Format bawaan untuk TikTok, Instagram Reels dan YouTube Shorts adalah **potret 9:16 (1080 × 1920 piksel), 30 FPS**, dengan durasi 60 detik dan 4–8 detik per adegan. Untuk mengubah format atau membatasi hasil, sebutkan langsung dalam permintaan:
+Format bawaan untuk TikTok, Instagram Reels dan YouTube Shorts adalah **potret 9:16 (1080 × 1920 piksel), 30 FPS**. Jika durasi total belum disebutkan, skill menanyakan durasi sebelum produksi. Pilih 30, 60, 90, 120 detik, Otomatis atau tulis durasi sendiri. Untuk mengubah format atau membatasi hasil, sebutkan langsung dalam permintaan:
 
 ```text
 Gunakan universal-3d-breakdown untuk memperlihatkan pembangunan jembatan
