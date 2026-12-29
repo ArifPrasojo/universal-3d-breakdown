@@ -79,6 +79,12 @@ Tunjukkan dua pilihan denah, ikuti tangga, lalu pisahkan dan satukan lagi
 setiap lantai. Akhiri dengan tampilan rumah saat malam. Narasi normal.
 ```
 
+## Teknik render adaptif
+
+Skill memilih teknik per adegan berdasarkan jarak kamera, material, cahaya, jumlah objek dan kemampuan renderer. Contohnya, kerikil berulang memakai instancing, pori beton memakai bump mapping, dan lampu malam bisa memakai emissive bloom. Adegan Rumah Puzzle tetap mengutamakan bentuk dan garis tepi yang jelas.
+
+Lihat [bagian 5 SKILL.md](.opencode/skills/universal-3d-breakdown/SKILL.md#5-standar-visual) untuk panduan 12 teknik, termasuk pengaturan warna dan pemeriksaan hasil render.
+
 ## Pemeriksaan hasil render
 
 Skill meminta agen membandingkan aksi, respons material, gerak kamera dan hasil akhir dengan narasi. Untuk cerita masalah dan solusi, kamera kembali ke sudut pembuka agar perubahan terlihat. Header dan progress bar disembunyikan secara bawaan.

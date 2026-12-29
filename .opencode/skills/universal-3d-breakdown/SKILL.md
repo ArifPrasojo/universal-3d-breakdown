@@ -50,7 +50,30 @@ Jika data kurang, gunakan proporsi relatif dan tandai **asumsi**, **penyederhana
 
 Jika pengguna meminta gaya “rumah puzzle” atau maket seperti referensi, gunakan maket arsitektur 3D bergaya ilustratif: garis tepi tipis, bidang warna yang membedakan material, kayu hangat, kaca tembus pandang, bayangan kontak lembut dan figur sederhana untuk skala. Redam detail bangunan tetangga agar batas tapak terbaca. Pertahankan bahasa visual ini di semua shot dan prompt. Untuk permintaan fotorealistis, gunakan teknik bedah ruang dengan material realistis. Gaya maket menggantikan target fotorealistis di bawah hanya saat dipilih.
 
-Targetkan dokumenter 3D fotorealistis dengan geometri detail, proporsi akurat, tekstur realistis, material PBR, pencahayaan HDR, global illumination, ambient occlusion, bayangan fisik dan refleksi ray tracing bila didukung. Gunakan komposisi sinematik, warna alami, ketidaksempurnaan permukaan halus, kedalaman bidang dan motion blur yang masuk akal. Jaga detail mekanisme tetap tajam saat bergerak. Gunakan gaya kartun hanya jika diminta.
+Targetkan dokumenter 3D fotorealistis dengan proporsi akurat, material PBR dan pencahayaan yang sesuai lokasi. Pilih detail geometri, pencahayaan HDR, global illumination dan refleksi ray tracing sesuai kebutuhan shot dan dukungan renderer. Gunakan komposisi sinematik, warna alami, ketidaksempurnaan permukaan halus, kedalaman bidang dan motion blur yang masuk akal. Jaga detail mekanisme tetap tajam saat bergerak. Gunakan gaya kartun hanya jika diminta.
+
+### Pemilihan teknik per shot
+
+Mulai dari kebutuhan visual: apa yang harus terbaca pada ukuran tayang, seberapa dekat kamera, apa materialnya, bagaimana cahaya mengenainya, dan berapa banyak objek berulang? Pilih teknik paling ringan yang memberi perbedaan terlihat atau mengurangi beban render. Jangan mengaktifkan seluruh teknik sekaligus. Pertahankan konsistensi material, skala tekstur dan warna antarshot.
+
+| Teknik | Kapan dan bagaimana menerapkannya |
+|---|---|
+| Procedural geometry | Untuk bentuk yang menentukan siluet atau kontak, seperti lekuk terasering, profil saluran U dan tangga spiral. Bangun dari parameter yang sama untuk bagian yang saling bertemu. Tambah segmen hanya pada lengkungan yang terlihat patah. |
+| Instancing | Untuk banyak objek dengan mesh dan material sama, seperti rumpun padi, kerikil atau kisi fasad. Variasikan transformasi dan warna secara konsisten. Pisahkan objek yang perlu berubah bentuk atau memiliki rig sendiri. |
+| Procedural noise | Pecah pola berulang pada tanah, noda lembap atau kekasaran cat. Pilih frekuensi sesuai skala fisik, gunakan koordinat lokal untuk objek bergerak dan seed tetap. Animasikan hanya untuk fenomena yang memang berubah. |
+| Procedural texture | Bangun pola terarah atau teratur seperti serat kayu, nat keramik dan lapisan batuan. Petakan warna dasar dan kekasaran secara terpisah. Sesuaikan orientasi pola dengan bentuk dan sambungan objek. |
+| Bump mapping | Gunakan peta ketinggian skalar untuk pori beton atau butiran aspal yang cukup kecil sehingga tidak mengubah siluet. Atur tinggi semu agar detail tidak tampak seperti tonjolan besar. |
+| Normal mapping | Gunakan peta normal untuk relief terarah, misalnya alur ban atau detail cetakan logam. Periksa UV, orientasi sumbu Y dan respons terhadap cahaya menyamping. Pilih bump atau normal untuk detail yang sama; keduanya tidak mengubah siluet. |
+| Subsurface scattering | Untuk kulit, lilin atau daun tipis saat cahaya menyebar di dalam material. Sesuaikan dengan ketebalan dan skala. Jika tidak didukung, gunakan pendekatan transmisi tipis untuk daun dan sebutkan sebagai pendekatan. Hindari pada logam dan beton. |
+| Shadow mapping | Untuk bayangan jatuh dinamis dari cahaya langsung, misalnya lengan ekskavator yang melintas di atas galian. Batasi cakupan peta pada area aksi, atur resolusi dan bias agar bayangan tidak berbintik atau terlepas dari kaki objek. |
+| Ambient occlusion | Tambahkan kedalaman halus di celah sambungan, sudut ruangan dan bawah benda bila pencahayaan belum cukup menunjukkan kontak. Sesuaikan radius dengan skala. Hindari penggelapan ganda jika oklusi sudah ada pada tekstur atau hasil render. |
+| Emissive bloom | Untuk sumber terang seperti lampu taman malam hari atau indikator mesin. Batasi pijar dengan ambang luminansi atau masker selektif. Gunakan sumber cahaya terpisah bila lampu perlu menerangi sekitar. Hindari halo pada dinding putih, teks dan seluruh bingkai. |
+| ACES tone mapping | Untuk rentang kontras HDR, misalnya interior dengan jendela terang. Atur exposure agar detail interior dan sorotan tetap terbaca. Di Three.js, `ACESFilmicToneMapping` adalah pendekatan filmik. Jangan menerapkan tone mapping kedua jika renderer atau compositor sudah melakukannya. |
+| Color grading | Samakan white balance, kontras dan saturasi antarkamera dengan satu shot acuan. Bedakan suasana siang dan malam tanpa mengubah identitas material, kode warna teknis atau keterbacaan detail bayangan. |
+
+Untuk Three.js/R3F, gunakan ruang kerja linear. Tandai tekstur warna sRGB sesuai sumber; baca peta normal, ketinggian, roughness dan AO sebagai data nonwarna. Jika memakai bloom HDR, proses sebelum tone mapping. Terapkan grading di ruang warna yang dituju profilnya dan konversi ke ruang keluaran sekali saja. Kompositkan teks setelah efek optik dan pemrosesan warna. Periksa pengaturan bawaan renderer sebelum menambahkan pass baru.
+
+Contoh: untuk **Rumah Puzzle** siang hari, utamakan geometri modular, instancing jendela berulang dan bayangan kontak lembut. Saat malam, tambahkan bloom hanya pada lampu yang menyala. Untuk **galian selokan**, gunakan instancing batu di kejauhan, geometri pecahan di titik kontak dan bump halus pada beton. Jangan memakai efek yang mengaburkan cara kerja atau garis tepi ilustrasi.
 
 ## 6. Fisika dan realisme
 
@@ -205,8 +228,8 @@ START STATE: [kondisi awal objek, komponen dan lingkungan]
 VISUAL DESCRIPTION: [komposisi, konteks, detail dan titik perhatian]
 3D ANIMATION: [per frasa: waktu lokal, ID pelaku, gerak, arah, titik kontak, reaksi dan hasil yang bertahan]
 CAMERA: [posisi, sudut, lensa, fokus dan lintasan]
-LIGHTING: [sumber, arah, intensitas relatif dan suasana]
-MATERIAL: [material dan karakteristik permukaan yang terlihat]
+LIGHTING: [sumber, arah, intensitas, suasana dan teknik cahaya atau warna yang relevan beserta tujuannya]
+MATERIAL: [material, karakter permukaan dan teknik geometri atau tekstur yang relevan beserta tujuannya]
 PHYSICS: [gaya, kontak, batas gerak dan pengecualian ilustratif]
 NARRATION: [naskah siap dibacakan]
 SOUND EFFECTS: [bunyi, waktu dan intensitas relatif]
@@ -275,6 +298,8 @@ Untuk topik saja atau permintaan membuat animasi, gunakan tahap berikut sebagai 
 Untuk produksi animasi, periksa alat, aset dan struktur proyek yang tersedia. Gunakan alur kerja proyek bila ada. Buat aset, rig dan animasi, periksa pratinjau, render, isi suara, komposit, campur audio lalu ekspor sesuai kemampuan alat dan permintaan. Jangan berhenti pada rencana jika tahap berikutnya bisa dijalankan. Periksa hasil ekspor sebelum melaporkan jalur berkas dan spesifikasi aktual. Jika render tidak tersedia, buat proyek atau skrip animasi yang bisa dijalankan bila memungkinkan, sertakan cara menjalankannya dan tandai bagian yang belum diuji. Jika hanya keluaran teks yang memungkinkan, serahkan paket produksi siap pakai. Jelaskan kendala yang tersisa dan rekomendasikan langkah berikutnya. Jangan mengklaim video sudah dirender jika belum dibuat.
 
 ## 19. Kendali mutu
+
+Saat menerapkan teknik bagian 5, bandingkan pratinjau sebelum dan sesudah pada frame dan kamera yang sama. Periksa juga gerak kamera untuk mendeteksi tekstur bergeser, pola berulang, kedipan bayangan, halo dan perubahan exposure mendadak. Untuk optimasi, bandingkan waktu render atau jumlah draw call jika dapat diukur. Nonaktifkan efek yang tidak membantu. Bedakan teknik yang disarankan dalam prompt dari yang benar-benar diterapkan dan diperiksa.
 
 Bedakan pemeriksaan rencana dari pemeriksaan hasil render. Tandai setiap butir **lulus**, **perlu perbaikan**, **belum diverifikasi** atau **tidak berlaku**, disertai alasan singkat.
 
