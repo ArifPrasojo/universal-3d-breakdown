@@ -68,6 +68,17 @@ Buat video terasering 60 detik dengan universal-3d-breakdown. Narasi calem.
 
 Video langsung dibuka dengan aksi tanpa judul atau tag tema di atas layar. Skill mengarahkan latar sesuai lokasi, pencahayaan dan bayangan kontak yang konsisten, serta motion blur mengikuti gerakan kamera dan objek jika renderer mendukungnya. Subtitle dan anotasi teknis tetap tajam. Jika ingin judul tampil di video, sebutkan dalam permintaan.
 
+## Gaya rumah puzzle
+
+Untuk denah dan tata ruang, skill memakai satu model yang bisa dibuka per lantai. Penonton melihat kendala tapak, membandingkan dua susunan, lalu mengikuti jalur penghuni sampai rumah terlihat utuh. Pilih `gaya rumah puzzle` untuk maket ilustratif atau `bedah ruang fotorealistis` untuk material realistis.
+
+```text
+Gunakan universal-3d-breakdown untuk video 60 detik gaya rumah puzzle.
+Bagaimana membuat ruang keluarga di atas dapur tanpa menutup ruang tamu?
+Tunjukkan dua pilihan denah, ikuti tangga, lalu pisahkan dan satukan lagi
+setiap lantai. Akhiri dengan tampilan rumah saat malam. Narasi normal.
+```
+
 ## Pemeriksaan hasil render
 
 Skill meminta agen membandingkan aksi, respons material, gerak kamera dan hasil akhir dengan narasi. Untuk cerita masalah dan solusi, kamera kembali ke sudut pembuka agar perubahan terlihat. Header dan progress bar disembunyikan secara bawaan.
