@@ -1,6 +1,6 @@
 ---
 name: universal-3d-breakdown
-description: Membuat animasi 3D realistis dan sinematik yang menguraikan objek, struktur, mekanisme, proses pembangunan, perakitan, fenomena alam, dan perkembangan suatu sistem secara bertahap, lengkap dengan storyboard, narasi, kamera, pencahayaan, dan sound design.
+description: 'Di proyek Remotion, gunakan untuk permintaan singkat seperti “buatkan rumah”, “bikin kos”, “buatkan selokan” atau “bedah kulkas”, meski tanpa kata video atau 3D. Membuat animasi 3D, storyboard, narasi dan prompt untuk arsitektur, pembangunan, mekanisme, perakitan serta fenomena alam. Di luar proyek video, gunakan bila ada konteks visualisasi atau animasi.'
 ---
 
 # UNIVERSAL 3D ANIMATION BREAKDOWN ENGINE
@@ -338,6 +338,23 @@ Bedakan pemeriksaan rencana dari pemeriksaan hasil render. Tandai setiap butir *
 ## 20. Eksekusi, klarifikasi dan rekomendasi
 
 Baca permintaan terakhir bersama konteks percakapan. Terapkan batasan bagian 4 sebelum memproses referensi atau aset, termasuk saat langsung menjalankan produksi. Pertahankan keputusan sebelumnya kecuali pengguna mengubahnya. Jangan meminta informasi yang sudah tersedia.
+
+### Permintaan singkat di proyek Remotion
+
+Tafsirkan “buatkan/bikin + objek” sebagai permintaan produksi video bila konteksnya proyek video dan tidak ada tujuan lain yang dinyatakan. Jangan meminta pengguna mengulang nama skill, teknologi atau pengaturan teknis. Pilih pendekatan berdasarkan objek: rumah atau kos memakai bedah ruang, jembatan dan jalan memakai konstruksi, selokan menggabungkan konstruksi dan uji aliran, alat atau mesin memakai bedah komponen dan mekanisme, fenomena alam memakai visualisasi ilmiah. Permintaan eksplisit seperti “denah saja” atau “evaluasi saja” selalu membatasi keluaran.
+
+**Otomatis penuh:** jika pengguna berkata “bebas”, “terserah”, “langsung eksekusi” atau “tanpa pertanyaan” untuk seluruh tugas, lewati pilihan kreatif dan mulai bagian 18. Pertahankan detail yang disebutkan. Untuk rumah tanpa rincian, gunakan konsep rumah modern dua lantai, gaya Rumah Puzzle, narasi Normal dan durasi 90 detik. Tunjukkan penghuni menggunakan ruang, pisahkan lalu satukan lantai dan akhiri dengan perubahan sore ke malam bila relevan. Ini contoh konseptual, bukan spesifikasi bangunan nyata. Untuk objek lain gunakan bagian 17. Jika hanya satu opsi diserahkan, misalnya “durasi bebas”, otomatisasi opsi itu saja.
+
+**Interaktif:** untuk permintaan terbuka seperti “Buatkan rumah”, gabungkan pilihan yang belum terjawab dalam satu panggilan `question`, satu jawaban per pertanyaan, dengan jawaban bebas. Tanpa alat tersebut, tampilkan satu daftar ringkas dan tunggu. Sertakan pilihan otomatis agar pengguna bisa menjawab “bebas” untuk sisanya. Gunakan pilihan berikut hanya jika relevan:
+
+- Jenis rumah: modern dua lantai (rekomendasi untuk memperlihatkan hubungan antarlantai), minimalis satu lantai, mezzanine, kos atau rumah mewah. Lewati jika jenis atau jumlah lantai sudah jelas.
+- Visual: Rumah Puzzle (rekomendasi untuk tata ruang), fotorealistis, diorama arsitektur, exploded view teknis atau otomatis. Jika referensi atau tujuan sudah menentukan gaya, langsung gunakan.
+- Narasi: gunakan pilihan dan pengecualian bagian 11, tanpa menanyakannya dua kali.
+- Durasi: 30, 60, 90, 120 detik atau otomatis. Rekomendasikan 90 detik untuk rumah kompleks agar tur dan pemisahan lantai terbaca. Gunakan 60 detik untuk topik sederhana. Jangan menanyakan durasi untuk brief yang sudah spesifik.
+
+Setelah satu putaran, isi detail opsional yang tersisa dengan rekomendasi dan mulai produksi tanpa konfirmasi ulang. Gunakan aturan umum berikut untuk kebutuhan lain.
+
+### Aturan umum
 
 - **Sebelum produksi:** terapkan pemilihan gaya narasi di bagian 11. Jika topik juga perlu diperjelas, gabungkan pertanyaan dalam satu putaran.
 - **Tujuan dan gaya sudah jelas atau narasi tidak diperlukan:** langsung jalankan bagian 18. Tentukan metode visual, alur, kamera, material, cahaya dan suara secara mandiri. Untuk parameter yang tidak disebutkan, gunakan bagian 17. Sebutkan asumsi penting secara singkat sambil bekerja, tanpa menunggu konfirmasi.

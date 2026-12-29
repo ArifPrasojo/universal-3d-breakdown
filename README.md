@@ -1,6 +1,25 @@
 # Universal 3D Breakdown
 
-Skill OpenCode untuk mengubah satu topik menjadi storyboard animasi 3D, narasi bahasa Indonesia, serta prompt gambar dan video bahasa Inggris. Setiap adegan memuat arahan kamera, pencahayaan, gerak komponen, suara, dan transisi.
+Skill OpenCode untuk membuat animasi 3D langsung di Remotion, lengkap dengan storyboard, narasi, kamera dan tata suara.
+
+## Mulai dengan satu kalimat
+
+Setelah instalasi, buka OpenCode di folder proyek Remotion. Pilih cara kerja lewat permintaan Anda:
+
+| Ketik | Hasil |
+| --- | --- |
+| `Buatkan rumah.` | Pilih jenis rumah, gaya visual, narasi dan durasi dalam satu putaran. |
+| `Buatkan rumah dua lantai dengan kolam, gaya puzzle, narasi calem, 60 detik.` | Langsung produksi sesuai rincian. |
+| `Buatkan rumah, bebas langsung eksekusi.` | Rumah modern dua lantai, gaya Rumah Puzzle, narasi Normal, 90 detik. |
+
+Agar OpenCode mengenali prompt pendek, tambahkan aturan berikut ke `AGENTS.md` di akar proyek video. Instalasi skill tidak otomatis mengubah aturan proyek. Tutup dan buka kembali OpenCode setelah menyimpan.
+
+```text
+Di proyek Remotion ini, untuk permintaan visual seperti “buatkan rumah”,
+“bikin selokan” atau “bedah kulkas”, muat skill universal-3d-breakdown
+sebelum bertanya atau menulis kode. Ikuti bagian 20 dan 18. Jangan mulai
+produksi untuk pertanyaan biasa, evaluasi, prompt saja atau pemeliharaan kode.
+```
 
 ## Instalasi interaktif
 
@@ -87,7 +106,7 @@ Lihat [bagian 5 SKILL.md](.opencode/skills/universal-3d-breakdown/SKILL.md#5-sta
 
 ## Produksi langsung di Remotion Studio
 
-Buka OpenCode dari akar proyek Remotion. Gunakan Node.js, React, TypeScript, `@remotion/three`, Three.js dan React Three Fiber yang kompatibel dengan proyek. Adegan dibuat dalam TSX dan terdaftar di Studio. Contoh prompt:
+Buka OpenCode dari akar proyek Remotion. Gunakan Node.js, React, TypeScript, `@remotion/three`, Three.js dan React Three Fiber yang kompatibel dengan proyek. Adegan dibuat dalam TSX dan terdaftar di Studio. Contoh opsional bila Anda ingin menentukan detail setiap adegan:
 
 ```text
 Gunakan universal-3d-breakdown. Implementasikan langsung di proyek Remotion ini,
