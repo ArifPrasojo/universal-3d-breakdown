@@ -85,17 +85,38 @@ Skill memilih teknik per adegan berdasarkan jarak kamera, material, cahaya, juml
 
 Lihat [bagian 5 SKILL.md](.opencode/skills/universal-3d-breakdown/SKILL.md#5-standar-visual) untuk panduan 12 teknik, termasuk pengaturan warna dan pemeriksaan hasil render.
 
+## Produksi langsung di Remotion Studio
+
+Buka OpenCode dari akar proyek Remotion. Gunakan Node.js, React, TypeScript, `@remotion/three`, Three.js dan React Three Fiber yang kompatibel dengan proyek. Adegan dibuat dalam TSX dan terdaftar di Studio. Contoh prompt:
+
+```text
+Gunakan universal-3d-breakdown. Implementasikan langsung di proyek Remotion ini,
+tanpa Python, ModernGL atau video prarender. Buat src/RumahPuzzle.tsx dan
+daftarkan ID RumahPuzzle di src/Root.tsx. Format 1080×1920, 30 FPS, 90 detik,
+narasi Ngegas. Gunakan ThreeCanvas dan animasi berbasis frame.
+
+Topik: dua rumah bersebelahan disatukan menjadi rumah dua lantai dengan tiga
+kamar. Pertahankan posisi jalan. Tampilkan akses garasi, penghuni membuka pintu,
+menoleh dari sofa ke kolam dan naik tangga. Susun kamar satu per satu sesuai
+hitungan. Angkat atap dan lantai atas beserta furniturnya, tahan lalu satukan.
+Akhiri dengan transisi sore ke malam. Tanpa header atau progress bar.
+
+Uji TypeScript, render cuplikan tangga dan pemisahan lantai, periksa hasilnya
+dan perbaiki sebelum render final. Simpan sebagai out/RumahPuzzle.mp4 tanpa
+menimpa karya lama. Laporkan ID Studio, hasil verifikasi dan perintah render.
+```
+
 ## Pemeriksaan hasil render
 
 Skill meminta agen membandingkan aksi, respons material, gerak kamera dan hasil akhir dengan narasi. Untuk cerita masalah dan solusi, kamera kembali ke sudut pembuka agar perubahan terlihat. Header dan progress bar disembunyikan secara bawaan.
 
-Untuk meninjau video sendiri, jalankan dari akar repositori dengan Python 3, Pillow, dan FFmpeg di PATH (atau paket `imageio-ffmpeg`):
+Untuk meninjau ekspor, jalankan dari akar proyek Remotion dengan CLI lokal. Ganti jalur skrip sesuai lokasi instalasi skill, misalnya `.agents/skills` untuk instalasi Project:
 
 ```sh
-python .opencode/skills/universal-3d-breakdown/scripts/review_frames.py video.mp4 narasi.srt cuplikan
+node .agents/skills/universal-3d-breakdown/scripts/review_frames.mjs video.mp4 narasi.srt cuplikan
 ```
 
-Gunakan folder keluaran baru. Setiap baris gambar memuat tiga sampel dari satu rentang subtitle beserta nomor dan waktunya. Periksa bagian tanpa subtitle, gerakan cepat, titik kontak dan sinkronisasi suara langsung di video.
+Gunakan folder keluaran baru dan buka `cuplikan/index.html`. Setiap baris memuat tiga sampel dari satu rentang subtitle beserta nomor dan waktunya. Periksa bagian tanpa subtitle, gerakan cepat, titik kontak dan sinkronisasi suara langsung di video.
 
 ## Contoh penggunaan
 
