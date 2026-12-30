@@ -18,7 +18,10 @@ Agar OpenCode mengenali prompt pendek, tambahkan aturan berikut ke `AGENTS.md` d
 ```text
 Di proyek Remotion ini, untuk permintaan visual seperti “buatkan rumah”,
 “bikin selokan” atau “bedah kulkas”, muat skill universal-3d-breakdown
-sebelum bertanya atau menulis kode. Ikuti bagian 20 dan 18. Jangan mulai
+sebelum bertanya atau menulis kode. Untuk setiap video baru, jika pengguna
+belum menentukan atau menyerahkan durasi total video ini, tanyakan dahulu
+“Berapa durasi animasi yang Anda inginkan?” dan tunggu jawaban, termasuk
+saat diminta langsung eksekusi. Ikuti bagian 20 dan 18. Jangan mulai
 produksi untuk pertanyaan biasa, evaluasi, prompt saja atau pemeliharaan kode.
 ```
 
@@ -144,7 +147,7 @@ Gunakan folder keluaran baru dan buka `cuplikan/index.html`. Setiap baris memuat
 Gunakan skill universal-3d-breakdown untuk menjelaskan cara kerja rem cakram sepeda.
 ```
 
-Format bawaan untuk TikTok, Instagram Reels dan YouTube Shorts adalah **potret 9:16 (1080 × 1920 piksel), 30 FPS**. Jika durasi total belum disebutkan, skill menanyakan durasi sebelum produksi. Pilih 30, 60, 90, 120 detik, Otomatis atau tulis durasi sendiri. Untuk mengubah format atau membatasi hasil, sebutkan langsung dalam permintaan:
+Format bawaan untuk TikTok, Instagram Reels dan YouTube Shorts adalah **potret 9:16 (1080 × 1920 piksel), 30 FPS**. Jika durasi total belum disebutkan, skill menanyakan durasi sebelum produksi. Pilih 30, 60, 90, 120, 180 detik, Otomatis atau tulis durasi sendiri. Untuk mengubah format atau membatasi hasil, sebutkan langsung dalam permintaan:
 
 ```text
 Gunakan universal-3d-breakdown untuk memperlihatkan pembangunan jembatan

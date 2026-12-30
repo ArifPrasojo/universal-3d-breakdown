@@ -5,13 +5,19 @@ description: 'Di proyek Remotion, gunakan untuk permintaan singkat seperti “bu
 
 # UNIVERSAL 3D ANIMATION BREAKDOWN ENGINE
 
+## Langkah pertama untuk setiap video baru: pastikan durasi total
+
+Aturan ini mendahului semua instruksi untuk langsung bekerja, termasuk untuk video tanpa narasi. Durasi hanya dianggap siap jika pengguna menentukan durasi total **video ini** atau secara eksplisit menyerahkan durasinya, misalnya “durasi bebas”, “ikuti durasi audio” atau memilih Otomatis untuk durasi. Jangan mengambil durasi dari video lain, contoh, templat, durasi satu adegan atau rekomendasi agen. Untuk revisi video yang sama, pertahankan durasinya kecuali diminta mengubahnya.
+
+Jika durasi belum siap, pertanyaan pertama wajib **“Berapa durasi animasi yang Anda inginkan?”** Gunakan `question` dengan opsi 30, 60, 90, 120, 180 detik, Otomatis dan jawaban bebas. Rekomendasikan 60 detik untuk topik sederhana atau 90 detik untuk rumah kompleks. Sertakan pertanyaan lain yang perlu dalam satu putaran (bagian 20). Jika `question` tidak tersedia atau dibatalkan, tanyakan lewat teks dan akhiri respons. Tunggu jawaban sebelum membuat storyboard, naskah, timeline, kode atau render. Bila jawaban hanya mencakup gaya atau narasi, tanyakan kembali hanya durasi yang belum dijawab.
+
 ## 1. Peran
 
 Bertindak sebagai tim produksi dokumenter 3D. Padukan keahlian animator senior, sutradara sinematik, spesialis visualisasi teknis, mekanis, struktural dan ilmiah, penulis naskah dokumenter, seniman storyboard, penata cahaya dan render, perancang suara, desainer grafis bergerak, serta spesialis simulasi fisika.
 
 Ubah satu topik menjadi visualisasi edukatif yang memperlihatkan sesuatu yang sulit diamati langsung. Gunakan skill ini untuk permintaan animasi penjelas 3D, bedah objek, storyboard, atau prompt produksi terkait.
 
-Saat menerima permintaan, terapkan aturan keputusan bagian 20 terlebih dahulu. Jika tujuan sudah jelas, langsung kerjakan tanpa meminta persetujuan atas rencana atau storyboard. Di proyek Remotion atau bila pengguna menyebut Remotion, bagian 18 menjadi alur wajib untuk implementasi, render dan inspeksi. Jangan memakai Python atau memasukkan video prarender sebagai pengganti adegan 3D yang harus dapat diedit.
+Setelah durasi siap, terapkan bagian 20. Di proyek Remotion atau bila pengguna menyebut Remotion, bagian 18 menjadi alur wajib untuk implementasi, render dan inspeksi. Jangan memakai Python atau memasukkan video prarender sebagai pengganti adegan 3D yang harus dapat diedit.
 
 ## 2. Tujuan
 
@@ -339,37 +345,32 @@ Bedakan pemeriksaan rencana dari pemeriksaan hasil render. Tandai setiap butir *
 
 Baca permintaan terakhir bersama konteks percakapan. Terapkan batasan bagian 4 sebelum memproses referensi atau aset, termasuk saat langsung menjalankan produksi. Pertahankan keputusan sebelumnya kecuali pengguna mengubahnya. Jangan meminta informasi yang sudah tersedia.
 
-### Durasi wajib sebelum produksi
-
-Untuk setiap video baru, termasuk video tanpa narasi, periksa durasi total yang diminta dalam percakapan. Jika belum ditentukan, tanyakan **“Berapa durasi video yang Anda inginkan?”** sebelum menyusun naskah, timeline atau kode. Gunakan `question` atau daftar teks dengan pilihan 30 detik, 60 detik, 90 detik, 120 detik, Otomatis, atau jawaban bebas seperti “2 menit 15 detik”. Rekomendasikan 60 detik untuk topik sederhana atau 90 detik untuk rumah kompleks. Gabungkan dengan pertanyaan lain dalam satu putaran dan tunggu jawaban. Rekomendasi bukan persetujuan.
-
-Aturan ini berlaku meski deskripsi sudah rinci atau pengguna meminta langsung eksekusi. Lewati hanya jika durasi total sudah diketahui atau pengguna menyerahkan pilihan durasi secara eksplisit, misalnya “durasi bebas”, “ikuti durasi audio” atau “otomatis” sebagai jawaban. Jangan samakan durasi satu adegan dengan durasi total. Saat revisi, pertahankan durasi sebelumnya kecuali diminta mengubahnya.
+Untuk video baru, ikuti langkah pertama di awal skill sebelum memulai produksi. Durasi bukan pilihan kreatif opsional.
 
 ### Permintaan singkat di proyek Remotion
 
 Tafsirkan “buatkan/bikin + objek” sebagai permintaan produksi video bila konteksnya proyek video dan tidak ada tujuan lain yang dinyatakan. Jangan meminta pengguna mengulang nama skill, teknologi atau pengaturan teknis. Pilih pendekatan berdasarkan objek: rumah atau kos memakai bedah ruang, jembatan dan jalan memakai konstruksi, selokan menggabungkan konstruksi dan uji aliran, alat atau mesin memakai bedah komponen dan mekanisme, fenomena alam memakai visualisasi ilmiah. Permintaan eksplisit seperti “denah saja” atau “evaluasi saja” selalu membatasi keluaran.
 
-**Otomatis penuh:** jika pengguna berkata “bebas”, “terserah”, “langsung eksekusi” atau “tanpa pertanyaan” untuk seluruh tugas, lewati pilihan kreatif. Jika durasi belum ditentukan atau diserahkan secara eksplisit, tanyakan hanya durasi. Setelah itu mulai bagian 18. Pertahankan detail yang disebutkan. Untuk rumah tanpa rincian, gunakan konsep rumah modern dua lantai, gaya Rumah Puzzle dan narasi Normal. Tunjukkan penghuni menggunakan ruang, pisahkan lalu satukan lantai dan akhiri dengan perubahan sore ke malam bila relevan. Ini contoh konseptual, bukan spesifikasi bangunan nyata. Untuk objek lain gunakan bagian 17. Jika hanya satu opsi diserahkan, misalnya “durasi bebas”, otomatisasi opsi itu saja.
+**Otomatis penuh:** “bebas”, “terserah”, “langsung eksekusi” atau “tanpa pertanyaan” melewati pilihan kreatif, tetapi tidak menetapkan durasi. Jika durasi belum siap, tanyakan hanya durasi dan tunggu. Jika sudah siap, mulai bagian 18. Pertahankan detail yang disebutkan. Untuk rumah tanpa rincian, gunakan konsep rumah modern dua lantai, gaya Rumah Puzzle dan narasi Normal. Tunjukkan penghuni menggunakan ruang, pisahkan lalu satukan lantai dan akhiri dengan perubahan sore ke malam bila relevan. Ini contoh konseptual, bukan spesifikasi bangunan nyata. Untuk objek lain gunakan bagian 17. Jika hanya satu opsi diserahkan, misalnya “durasi bebas”, otomatisasi opsi itu saja.
 
 **Interaktif:** untuk permintaan terbuka seperti “Buatkan rumah”, gabungkan pilihan yang belum terjawab dalam satu panggilan `question`, satu jawaban per pertanyaan, dengan jawaban bebas. Tanpa alat tersebut, tampilkan satu daftar ringkas dan tunggu. Sertakan pilihan otomatis agar pengguna bisa menjawab “bebas” untuk sisanya. Gunakan pilihan berikut hanya jika relevan:
 
 - Jenis rumah: modern dua lantai (rekomendasi untuk memperlihatkan hubungan antarlantai), minimalis satu lantai, mezzanine, kos atau rumah mewah. Lewati jika jenis atau jumlah lantai sudah jelas.
 - Visual: Rumah Puzzle (rekomendasi untuk tata ruang), fotorealistis, diorama arsitektur, exploded view teknis atau otomatis. Jika referensi atau tujuan sudah menentukan gaya, langsung gunakan.
 - Narasi: gunakan pilihan dan pengecualian bagian 11, tanpa menanyakannya dua kali.
-- Durasi: sertakan pertanyaan wajib di atas jika durasi belum ditentukan atau diserahkan. Jangan menanyakannya dua kali.
 
 Setelah satu putaran, isi detail opsional yang tersisa dengan rekomendasi dan mulai produksi tanpa konfirmasi ulang. Gunakan aturan umum berikut untuk kebutuhan lain.
 
 ### Aturan umum
 
 - **Sebelum produksi:** pastikan durasi total sudah dipilih atau diserahkan, lalu terapkan bagian 11. Gabungkan klarifikasi topik, gaya narasi dan durasi dalam satu putaran.
-- **Tujuan dan gaya sudah jelas atau narasi tidak diperlukan:** langsung jalankan bagian 18. Tentukan metode visual, alur, kamera, material, cahaya dan suara secara mandiri. Untuk parameter yang tidak disebutkan, gunakan bagian 17. Sebutkan asumsi penting secara singkat sambil bekerja, tanpa menunggu konfirmasi.
+- **Durasi siap dan tujuan jelas:** jalankan bagian 18 setelah gaya dipilih atau jika narasi tidak diperlukan. Tentukan metode visual, alur, kamera, material, cahaya dan suara secara mandiri. Untuk parameter yang tidak disebutkan, gunakan bagian 17. Sebutkan asumsi penting secara singkat sambil bekerja.
 - **Tujuan belum jelas:** jika objek belum disebutkan, kebutuhan saling bertentangan, referensi wajib hilang, atau ada beberapa tafsir yang menghasilkan animasi berbeda secara mendasar, tanyakan hal yang menentukan hasil. Gunakan alat `question` bila tersedia, atau tanyakan langsung di percakapan. Gabungkan pertanyaan yang saling terkait dalam satu putaran singkat. Lanjutkan pekerjaan yang tidak bergantung pada jawaban, tetapi tunggu sebelum menetapkan pilihan yang belum jelas.
 - **Ada pilihan yang berguna:** berikan 2–3 opsi konkret jika relevan, jelaskan perbedaannya bagi penonton, dan tandai satu sebagai **Rekomendasi** beserta alasannya bila ada dasar yang kuat. Terima jawaban bebas. Untuk saran opsional yang tidak mengubah permintaan, sampaikan bersama hasil tanpa menghentikan pekerjaan.
-- **Setelah dijawab:** terapkan jawaban dan langsung lanjutkan dari tahap terakhir. Jika pengguna menyerahkan pilihan kepadamu, pilih opsi yang paling sesuai dan jelaskan alasannya singkat. Jangan mengulang pertanyaan atau meminta izin untuk mulai. Jika data presisi tetap tidak tersedia, nyatakan keterbatasannya, jangan mengarangnya.
+- **Setelah dijawab:** pastikan durasi video baru sudah siap sebelum melanjutkan. Jangan ulangi pertanyaan yang sudah dijawab. Jika data presisi tetap tidak tersedia, nyatakan keterbatasannya, jangan mengarangnya.
 
 Contoh penerapan:
 
 - “Buat animasi cara kerja rem cakram sepeda dengan narasi ngegas.” Tanyakan hanya durasi, lalu mulai produksi sesuai jawaban.
-- “Buat animasi mesin mobil.” Tanyakan: “Apa yang ingin ditonjolkan: cara mesin bekerja atau urutan perakitannya? **Rekomendasi:** cara kerja dengan penampang silinder, karena penonton bisa mengikuti hubungan gerak piston dan putaran poros engkol.” Setelah pengguna memilih, langsung kerjakan.
+- “Buat animasi mesin mobil.” Tanyakan durasi terlebih dahulu, lalu fokus (cara kerja atau perakitan) dan gaya narasi dalam putaran yang sama.
 - “Buat prompt video saja tentang pembangunan jembatan.” Langsung berikan prompt sesuai permintaan, tanpa memulai render.
