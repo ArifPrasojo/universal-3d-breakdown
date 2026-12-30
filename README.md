@@ -91,6 +91,14 @@ Buat video terasering 60 detik dengan universal-3d-breakdown. Narasi calem.
 
 Video langsung dibuka dengan aksi tanpa judul atau tag tema di atas layar. Skill mengarahkan latar sesuai lokasi, pencahayaan dan bayangan kontak yang konsisten, serta motion blur mengikuti gerakan kamera dan objek jika renderer mendukungnya. Subtitle dan anotasi teknis tetap tajam. Jika ingin judul tampil di video, sebutkan dalam permintaan.
 
+## Karakter stickman 2D
+
+Setiap adegan menampilkan aksi karakter sesuai konteks. Misalnya, tukang berhelm kuning membawa material, memukul pasak lalu memeriksa hasilnya. Untuk penampang mesin, pemandu menunjuk bagian yang bergerak. Tulis `tanpa karakter` jika hanya ingin menampilkan objek.
+
+Komponen Remotion [Stickman.tsx](.opencode/skills/universal-3d-breakdown/assets/Stickman.tsx) menyediakan empat gerakan awal: berjalan, membawa bahan, menunjuk dan memukul dengan palu. Sesuaikan pose untuk pekerjaan lain.
+
+![Empat tahap tiap gerakan tukang: berjalan, membawa bahan, menunjuk dan memukul](stickman-poses.png)
+
 ## Gaya rumah puzzle
 
 Untuk denah dan tata ruang, skill memakai satu model yang bisa dibuka per lantai. Penonton melihat kendala tapak, membandingkan dua susunan, lalu mengikuti jalur penghuni sampai rumah terlihat utuh. Pilih `gaya rumah puzzle` untuk maket ilustratif atau `bedah ruang fotorealistis` untuk material realistis.

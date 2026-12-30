@@ -168,6 +168,21 @@ Buat **Visual Reference Bible** sebelum storyboard. Catat:
 
 Kunci identitas dan desain sepanjang produksi. Teruskan keadaan akhir ke awal adegan berikutnya, termasuk bagian tersembunyi, posisi kamera dan fase gerak. Nyatakan perubahan waktu, skala atau konfigurasi melalui transisi yang jelas. Gunakan bingkai akhir sebagai referensi berikutnya bila alat mendukungnya.
 
+### Character Action: stickman 2D di setiap adegan
+
+Secara bawaan, tampilkan setidaknya satu karakter stickman 2D yang melakukan aksi bermakna dalam **setiap adegan**, termasuk pembuka, transisi penjelas dan penutup, meski tanpa narasi. Jika pengguna meminta gaya karakter lain atau tanpa karakter, ikuti permintaan tersebut. Ini gaya karakter, bukan perubahan gaya dunia 3D. Tidak perlu menambahkan pertanyaan baru.
+
+- Gunakan kepala bulat, anggota tubuh berupa garis bersendi, siluet kontras dan satu ciri peran yang konsisten. Untuk konstruksi, gunakan tukang berhelm kuning dan rompi oranye. Pertahankan identitas, ukuran relatif, sisi genggaman dan alat antarshot. Sesuaikan aksesori dengan peran, misalnya petani atau penghuni rumah.
+- Pilih aksi dari kata kerja narasi. Jika tidak ada narasi, pilih aksi yang memperlihatkan fungsi objek. Sertakan persiapan, gerakan utama, kontak, respons benda lalu pemulihan. Gerakkan siku, lutut, bahu dan arah pandang. Kedipan, goyangan di tempat, gambar statis yang digeser atau pengulangan gerak tanpa tujuan tidak dihitung sebagai aksi utama.
+- Ketika tidak ada pelaku fisik, gunakan stickman sebagai pemandu 2D yang menunjuk, menelusuri arah aliran atau membandingkan hasil. Letakkan di ruang kosong dan bedakan dari dunia fisik. Jangan menempatkan manusia di dalam mesin, di bawah beban gantung atau di lintasan alat. Untuk close-up pekerjaan, tangan dan alat dari karakter yang sama boleh memenuhi fungsi ini.
+- Contoh kesinambungan tukang: bentangkan meteran di tapak, bawa bahan ke titik pemasangan, letakkan bahan, pukul pasak, periksa kelurusan, lalu mundur dan tunjukkan hasilnya. Pada pukulan, sinkronkan kepala palu, turunnya pasak dan bunyi benturan. Tampilkan pemisahan lantai dari luar bangunan dengan pemandu menunjuk tiap lapisan, bukan mengangkat gedung secara fisik.
+
+**Remotion:** gunakan [assets/Stickman.tsx](assets/Stickman.tsx) sebagai komponen awal. Salin ke `src/components/` bila belum ada padanan. Render SVG di lapisan React di luar `ThreeCanvas`, di bawah subtitle. Contoh: `<Sequence from={90} durationInFrames={31}><Stickman action="hammer" x={340} y={1300} frames={31} /></Sequence>`. `x,y` adalah posisi awal kaki dalam piksel komposisi. `frames` mencakup pose awal dan akhir, `facing={-1}` menghadap kiri, `helmet={false}` untuk pemandu biasa.
+
+`walk` dan `carry` maju sejauh `48 × scale × cycles` piksel sesuai arah. Mulai aksi berikut di titik akhir tersebut. `point` mengangkat tangan untuk menunjuk. `hammer` memukul sekali pada 60% durasi lokal, dengan ujung kepala palu di sekitar `(x + facing × 62 × scale, y - 38 × scale)`. Gunakan penanda ini untuk menempatkan sasaran, efek dan bunyi. Modifikasi pose dan properti sesuai pekerjaan, misalnya sendi menekuk dan jemari menyentuh tanah untuk menanam bibit. Jangan mengganti semua pekerjaan dengan gerak palu.
+
+Untuk pelaku yang berada di dunia 3D, proyeksikan titik pijak dan sasaran dari kamera aktif ke piksel setiap frame, sesuaikan skala dengan jarak, dan tangani oklusi oleh objek di depan. Jangan menambahkan gerak jalan dua kali bila posisi sudah mengikuti lintasan 3D. Saat kamera bergerak, cek telapak kaki, genggaman dan kontak dengan sasaran; gunakan billboard beruji kedalaman jika proyeksi SVG tidak cukup. Posisi layar tetap hanya sesuai untuk pemandu atau kamera tetap.
+
 ## 11. Narasi
 
 Tulis naskah siap baca dalam bahasa Indonesia dengan suara narator dokumenter profesional. Gunakan kalimat alami, ringkas dan bervariasi. Jelaskan istilah teknis dengan bahasa sederhana. Jelaskan fungsi, alasan atau sebab akibat tepat saat buktinya terlihat.
@@ -232,6 +247,7 @@ DURATION: [durasi dalam detik]
 OBJECTIVE: [hal yang dipahami penonton]
 START STATE: [kondisi awal objek, komponen dan lingkungan]
 VISUAL DESCRIPTION: [komposisi, konteks, detail dan titik perhatian]
+CHARACTER ACTION: [ID dan peran stickman, posisi awal, gerak sendi, alat, waktu kontak atau isyarat, sasaran dan pose akhir]
 3D ANIMATION: [per frasa: waktu lokal, ID pelaku, gerak, arah, titik kontak, reaksi dan hasil yang bertahan]
 CAMERA: [posisi, sudut, lensa, fokus dan lintasan]
 LIGHTING: [sumber, arah, intensitas, suasana dan teknik cahaya atau warna yang relevan beserta tujuannya]
@@ -332,6 +348,7 @@ Bedakan pemeriksaan rencana dari pemeriksaan hasil render. Tandai setiap butir *
 - [ ] Kamera membantu penonton mengikuti objek dan memahami mekanismenya.
 - [ ] Periksa pembuka, pergantian adegan dan penutup. Pastikan tidak ada judul atau tag otomatis di atas layar, termasuk dari templat lama.
 - [ ] Bandingkan frame diam dan gerakan tercepat. Periksa bayangan kontak, perspektif latar, arah blur dan ketajaman titik aksi. Pastikan tidak ada jejak ganda, campuran dua shot atau subtitle kabur.
+- [ ] Di setiap adegan, periksa gerak karakter saat masuk, beraksi dan selesai. Uji pada ukuran ponsel: gerak terbaca, kaki tidak meluncur, alat mengikuti tangan, karakter tidak menembus objek atau menutupi subtitle. Jika karakter diwajibkan tetapi diam atau hilang, perbaiki dan render ulang adegan itu.
 - [ ] Narasi, efek suara, label dan subtitle selaras dengan aksi.
 - [ ] Bandingkan setiap frasa tindakan dengan cuplikan sebelum, saat dan sesudah kontak. Putar tanpa suara dan tanpa mengandalkan teks: apakah pelaku, tindakan dan hasil dapat dikenali? Putar lagi dengan suara untuk memeriksa waktu frasa dan efek. Jika gagal, catat timecode, perbaiki animasi atau framing dan periksa ulang. Jika hanya ada storyboard, SRT atau gambar diam, tandai sinkronisasi audio dan gerak yang belum diperiksa.
 - [ ] Durasi tiap adegan cocok dengan timecode. Timeline dimulai dari nol, tanpa celah atau tumpang tindih tak disengaja, dan berakhir tepat pada target.
